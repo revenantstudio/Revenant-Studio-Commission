@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revenant Studio – Commission &amp; Queue</title>
 <meta name="description" content="Revenant Studio: Bringing Imagination Into Existence.">
-<link rel="icon" href="favicon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-width='1.8'%3E%3Crect width='24' height='24' fill='%230d0c0f'/%3E%3Cpath d='M12 2l9 10-9 10L3 12z' stroke='%23c2a15f'/%3E%3Cpath d='M12 7l4.5 5-4.5 5L7.5 12z' stroke='%23a02335'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -108,43 +108,60 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end}
 .ctl textarea{min-height:64px}
 .pfrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.page{display:none}.page.on{display:block}
+nav a.cur{color:var(--gold)}
+.card.go{cursor:pointer;transition:border-color .2s}.card.go:hover{border-color:var(--gold)}
+.ico{overflow:hidden}.ico img{width:100%;height:100%;object-fit:cover}
+.card .row{display:flex;gap:8px;flex-wrap:wrap}
+.back{display:inline-block;margin-bottom:16px;color:var(--mute);font-size:.9rem}.back:hover{color:var(--gold)}
+.svchead{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:34px;align-items:start}
+.svchead img{width:100%;max-height:300px;object-fit:cover;border:1px solid var(--line)}
+@media(max-width:700px){.svchead{grid-template-columns:1fr}}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.quick a.card:hover{border-color:var(--gold)}
+.tag{display:inline-block;font-size:.72rem;color:var(--mute);border:1px solid var(--line);padding:1px 8px;margin:2px 4px 0 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a href="#home" class="brand" aria-label="Revenant Studio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l9 10-9 10L3 12z"/><path d="M12 7l4.5 5-4.5 5L7.5 12z" stroke="#a02335"/></svg><span>REVENANT</span></a>
-  <nav><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#order">Order</a><a href="#queue">Queue</a><a href="#tracking">Tracking</a><a href="#about">About Us</a><a class="btn sm crim" href="#order">Commission Now</a></nav>
+  <a href="#/" class="brand" aria-label="Revenant Studio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l9 10-9 10L3 12z"/><path d="M12 7l4.5 5-4.5 5L7.5 12z" stroke="#a02335"/></svg><span>REVENANT</span></a>
+  <nav><a data-nav="services" href="#/services">Services</a><a data-nav="portfolio" href="#/portfolio">Portfolio</a><a data-nav="order" href="#/order">Order</a><a data-nav="queue" href="#/queue">Queue</a><a data-nav="tracking" href="#/tracking">Tracking</a><a data-nav="about" href="#/about">About Us</a><a class="btn sm crim" href="#/order">Commission Now</a></nav>
 </div></header>
 
 <main id="home">
-<div class="hero"><div class="wrap">
+<div class="hero page" data-page="home"><div class="wrap">
   <div>
     <h1>Revenant<em>STUDIO</em></h1>
     <p class="tagline">Bringing Imagination Into Existence.</p>
     <p class="sub">An illustration studio for characters, key art, banners and worlds. Every commission is discussed one on one, so the price and the plan fit your project.</p>
-    <div class="cta"><a class="btn" href="#services">Explore Services</a><a class="btn crim" href="#order">Start Your Order</a></div>
+    <div class="cta"><a class="btn" href="#/services">Explore Services</a><a class="btn crim" href="#/order">Start Your Order</a></div>
   </div>
   <svg class="sigil" viewBox="0 0 200 200" fill="none" stroke-width="1.4" aria-hidden="true"><path d="M100 8l92 92-92 92L8 100z" stroke="#c2a15f"/><path d="M100 38l62 62-62 62-62-62z" stroke="#c2a15f" opacity=".6"/><path d="M100 68l32 32-32 32-32-32z" stroke="#a02335" stroke-width="2"/><path d="M100 8v184M8 100h184" stroke="#c2a15f" opacity=".25"/><circle cx="100" cy="100" r="6" fill="#a02335" stroke="none"/></svg>
 </div></div>
 
-<section id="services"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>Services</h2></div><div id="svcGrid" class="grid"></div></div></section>
+<section class="page" data-page="home" style="padding-top:40px"><div class="wrap"><div class="quick">
+  <a class="card" href="#/services"><h3>Services</h3><p>See what we create.</p></a>
+  <a class="card" href="#/portfolio"><h3>Portfolio</h3><p>Browse finished works.</p></a>
+  <a class="card" href="#/queue"><h3>Queue</h3><p>Check the live queue.</p></a>
+  <a class="card" href="#/tracking"><h3>Tracking</h3><p>Follow your order.</p></a>
+</div></div></section>
 
-<section id="portfolio"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>Portfolio</h2></div>
+<section id="services" class="page" data-page="services"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>Services</h2></div><div id="svcGrid" class="grid"></div></div></section>
+
+<section id="svcPage" class="page" data-page="service"><div class="wrap"><a class="back" href="#/services">&larr; All services</a><div id="svcDetail"></div></div></section>
+
+<section id="portfolio" class="page" data-page="portfolio"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>Portfolio</h2></div>
   <div id="pfChips" class="chips"></div><div id="pfGrid" class="pf"></div></div></section>
 
-<section id="order"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>Order Request</h2></div>
+<section id="order" class="page" data-page="order"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>Order Request</h2></div>
 <form id="orderForm" class="stack" novalidate>
   <div class="row2">
     <label class="f">Client name *<input id="fName" maxlength="120" autocomplete="name"></label>
     <label class="f">Contact: Discord, Instagram or WhatsApp *<input id="fContact" maxlength="120"></label>
   </div>
   <label class="f">Service *
-    <select id="fSvc">
-      <option value="">Choose a service…</option>
-      <option>Full Illustration</option><option>Sketch Only</option><option>Rendering Only</option><option>Cutting</option>
-      <option>Line Art</option><option>Splash Art</option><option>Eyebanner</option><option>Background</option>
-    </select>
+    <select id="fSvc"><option value="">Choose a service…</option></select>
   </label>
   <label class="f">Project brief *<textarea id="fBrief" maxlength="3000" placeholder="Describe your project, concept, references, character details, preferred style, and other important information..."></textarea></label>
   <label class="f">Reference links (one per line: Drive, Imgur, Pinterest, etc.)<textarea id="fRefs" maxlength="1500" style="min-height:80px"></textarea></label>
@@ -157,19 +174,19 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <div id="orderMsg" role="status" aria-live="polite"></div>
 </form></div></section>
 
-<section id="queue"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>Commission Queue</h2></div><div id="qCols" class="qcols"></div></div></section>
+<section id="queue" class="page" data-page="home queue"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>Commission Queue</h2></div><div id="qCols" class="qcols"></div></div></section>
 
-<section id="tracking"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>Client Order Tracking</h2></div>
+<section id="tracking" class="page" data-page="tracking"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>Client Order Tracking</h2></div>
 <form id="trackForm" class="stack" novalidate>
   <label class="f">Order ID (the full code you received)<input id="tId" placeholder="RV-0001-ABC123"></label>
   <div><button class="btn" type="submit" id="trackBtn">Check Status</button></div>
   <div id="trackOut" aria-live="polite"></div>
 </form></div></section>
 
-<section id="about"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>About Us</h2></div>
+<section id="about" class="page" data-page="about"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>About Us</h2></div>
 <p class="about">Revenant Studio is an illustration studio that brings characters, key art, banners and worlds to life. We work in a dark, cinematic style with careful attention to silhouette, light and mood, and we keep every client informed from first sketch to final delivery.</p></div></section>
 
-<section id="admin" class="hidden"><div class="wrap">
+<section id="admin" class="page" data-page="admin"><div class="wrap">
   <div class="sec-head"><span class="diamond"></span><h2>Admin Dashboard</h2><button class="btn sm" id="logoutBtn" type="button">Log out</button></div>
   <div id="stats" class="stats"></div>
   <form id="goalForm" class="box" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:18px">
@@ -178,9 +195,17 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </form>
   <h3 style="margin:22px 0 12px;font-size:1.05rem;color:var(--gold)">Orders</h3>
   <div id="aOrders"></div>
+  <h3 style="margin:28px 0 12px;font-size:1.05rem;color:var(--gold)">Services</h3>
+  <form id="svForm" class="box" style="display:grid;gap:10px">
+    <div class="row2"><label class="f">Service name<input id="sName" maxlength="60"></label><label class="f">Preview image link (optional, https://...)<input id="sImg"></label></div>
+    <label class="f">Short description<input id="sDesc" maxlength="300"></label>
+    <div><button class="btn sm" type="submit">Add service</button></div>
+  </form>
+  <div id="aSv" style="margin:10px 0 0"></div>
   <h3 style="margin:28px 0 12px;font-size:1.05rem;color:var(--gold)">Portfolio</h3>
   <form id="pfForm" class="box" style="display:grid;gap:10px">
-    <div class="row2"><label class="f">Title<input id="pTitle" maxlength="120"></label><label class="f">Category<input id="pCat" maxlength="40"></label></div>
+    <label class="f">Title<input id="pTitle" maxlength="120"></label>
+    <div class="f"><span>Services (pick one or more. The artwork appears on each service page)</span><div id="pTags" class="svc"></div></div>
     <label class="f">Image link (https://...)<input id="pImg"></label>
     <label class="f">Description<input id="pDesc" maxlength="500"></label>
     <div><button class="btn sm" type="submit">Add artwork</button></div>
@@ -191,7 +216,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 
 <footer><div class="wrap">
   <span>© <span id="yr"></span> Revenant Studio. Bringing Imagination Into Existence.</span>
-  <span><a href="#tracking">Client Tracking</a> <button class="adminlink" id="adminBtn" type="button">Admin</button></span>
+  <span><a href="#/tracking">Client Tracking</a> <button class="adminlink" id="adminBtn" type="button">Admin</button></span>
 </div></footer>
 
 <div class="modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinT">
@@ -228,7 +253,7 @@ const pct = v => Math.min(100, Math.max(0, num(v)));
 const rp = n => "Rp " + num(n).toLocaleString("id-ID");
 const safeUrl = u => /^https:\/\//i.test(u) ? u : "";
 const imgUrl = u => { u = safeUrl(u); const m = u.match(/drive\.google\.com\/(?:file\/d\/|.*[?&]id=)([\w-]+)/); return m ? "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1600" : u; };
-const S = {queue:[],portfolio:[],cat:"All",admin:null};
+const S = {queue:[],portfolio:[],cat:"All",admin:null,services:SERVICES.map((s,i) => ({ID:"SV-"+(i+1),Nama:s.n,Deskripsi:s.d,Gambar:""}))};
 
 function toast(m, err){ const t = $("toast"); t.textContent = m; t.className = "toast on" + (err ? " err" : ""); clearTimeout(toast.t); toast.t = setTimeout(() => t.className = "toast", 3200); }
 async function post(p){
@@ -246,26 +271,57 @@ async function loadPublic(){
   try{
     if(!configured()) throw new Error("SCRIPT_URL belum diisi.");
     const r = await fetch(SCRIPT_URL), d = await r.json();
-    S.queue = d.queue || []; S.portfolio = d.portfolio || [];
+    S.queue = d.queue || []; S.portfolio = d.portfolio || []; if(Array.isArray(d.services)) S.services = d.services;
   }catch(e){ S.queue = []; S.portfolio = []; fail = e.message; }
-  renderQueue(fail); renderPortfolio();
+  renderServices(); renderQueue(fail); renderPortfolio(); route();
 }
 function renderServices(){
-  $("svcGrid").innerHTML = SERVICES.map(s => `<article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.p}"/></svg></div><h3>${s.n}</h3><p>${s.d}</p><button class="btn sm" data-svc="${s.n}" type="button">Order This Service</button></article>`).join("");
+  const glyph = n => (SERVICES.find(s => s.n === n) || {}).p || "M12 2l9 10-9 10L3 12z";
+  $("svcGrid").innerHTML = S.services.length ? S.services.map(s => `<article class="card go" data-go="${esc(s.ID)}"><div class="ico">${safeUrl(s.Gambar) ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(imgUrl(s.Gambar))}" alt="">` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${glyph(s.Nama)}"/></svg>`}</div><h3>${esc(s.Nama)}</h3><p>${esc(s.Deskripsi)}</p><div class="row"><a class="btn sm" href="#/service/${esc(s.ID)}">View works</a><button class="btn sm crim" data-svc="${esc(s.Nama)}" type="button">Order This Service</button></div></article>`).join("") : '<div class="empty">No services yet.</div>';
+  const sel = $("fSvc"), cur = sel.value;
+  sel.innerHTML = '<option value="">Choose a service…</option>' + S.services.map(s => `<option>${esc(s.Nama)}</option>`).join("");
+  sel.value = cur;
+  const tg = $("pTags"); if(tg) tg.innerHTML = S.services.map(s => `<label><input type="checkbox" value="${esc(s.Nama)}">${esc(s.Nama)}</label>`).join("");
 }
-$("svcGrid").addEventListener("click", e => {
-  const b = e.target.closest("[data-svc]"); if(!b) return;
-  $("fSvc").value = b.dataset.svc;
-  $("order").scrollIntoView(); $("fName").focus({preventScroll:true});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-svc]");
+  if(b){ $("fSvc").value = b.dataset.svc; location.hash = "#/order"; return; }
+  const c = e.target.closest("[data-go]");
+  if(c && !e.target.closest("a,button")) location.hash = "#/service/" + c.dataset.go;
 });
+const tags = p => String(p.Kategori || "").split("|").map(x => x.trim()).filter(Boolean);
+const pfHtml = (list, msg) => list.length ? list.map(p => `<button type="button" data-pf="${esc(p.ID)}"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(imgUrl(p.Gambar))}" alt="${esc(p.Judul)}"><span>${esc(p.Judul)}</span></button>`).join("") : `<div class="empty" style="grid-column:1/-1">${msg}</div>`;
 function renderPortfolio(){
-  const cats = ["All", ...new Set(S.portfolio.map(p => p.Kategori).filter(Boolean))];
+  const cats = ["All", ...new Set(S.portfolio.flatMap(tags))];
   $("pfChips").innerHTML = cats.map(c => `<button class="chip ${c===S.cat?"on":""}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`).join("");
-  const list = S.portfolio.filter(p => S.cat === "All" || p.Kategori === S.cat);
-  $("pfGrid").innerHTML = list.length ? list.map(p => `<button type="button" data-pf="${esc(p.ID)}"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(imgUrl(p.Gambar))}" alt="${esc(p.Judul)}"><span>${esc(p.Judul)}</span></button>`).join("") : '<div class="empty" style="grid-column:1/-1">Portfolio will appear here soon.</div>';
+  $("pfGrid").innerHTML = pfHtml(S.portfolio.filter(p => S.cat === "All" || tags(p).includes(S.cat)), "Portfolio will appear here soon.");
+}
+function renderDetail(id){
+  const s = S.services.find(x => x.ID === id), box = $("svcDetail");
+  if(!s){ box.innerHTML = '<div class="empty">This service could not be found.</div>'; return; }
+  document.title = s.Nama + " | Revenant Studio";
+  box.innerHTML = `<div class="svchead"><div><h2 style="color:var(--gold);margin-bottom:10px">${esc(s.Nama)}</h2><p class="about">${esc(s.Deskripsi)}</p><div class="cta"><button class="btn crim" data-svc="${esc(s.Nama)}" type="button">Order This Service</button></div></div>${safeUrl(s.Gambar) ? `<img referrerpolicy="no-referrer" src="${esc(imgUrl(s.Gambar))}" alt="${esc(s.Nama)}">` : ""}</div><div class="sec-head"><span class="diamond"></span><h2>Works</h2></div><div class="pf">${pfHtml(S.portfolio.filter(p => tags(p).includes(s.Nama)), "No artwork for this service yet.")}</div>`;
+}
+const PAGES = ["home","services","portfolio","order","queue","tracking","about","admin","service"];
+function route(){
+  if(location.hash === "#admin"){
+    history.replaceState(null, "", location.pathname + location.search + "#/");
+    if(S.admin){ location.hash = "#/admin"; return; }
+    if(!pin()) openPin();
+  }
+  const m = location.hash.match(/^#\/([\w-]*)\/?([\w-]*)/);
+  let page = m && m[1] ? m[1] : "home";
+  const arg = m ? m[2] : "";
+  if(!PAGES.includes(page)) page = "home";
+  if(page === "admin" && !S.admin){ if(!pin()) location.replace("#/"); return; }
+  document.title = "Revenant Studio – Commission & Queue";
+  document.querySelectorAll(".page").forEach(el => el.classList.toggle("on", el.dataset.page.split(" ").includes(page)));
+  document.querySelectorAll("nav a[data-nav]").forEach(a => a.classList.toggle("cur", a.dataset.nav === (page === "service" ? "services" : page)));
+  if(page === "service") renderDetail(arg);
+  if(route.last !== page + arg){ window.scrollTo(0, 0); route.last = page + arg; }
 }
 $("pfChips").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if(b){ S.cat = b.dataset.cat; renderPortfolio(); } });
-$("pfGrid").addEventListener("click", e => {
+document.addEventListener("click", e => {
   const b = e.target.closest("[data-pf]"); if(!b) return;
   const p = S.portfolio.find(x => String(x.ID) === b.dataset.pf); if(!p) return;
   $("lbImg").referrerPolicy = "no-referrer"; $("lbImg").src = imgUrl(p.Gambar); $("lbImg").alt = p.Judul; $("lbT").textContent = p.Judul; $("lbD").textContent = p.Deskripsi || ""; $("lb").classList.add("on");
@@ -319,22 +375,22 @@ $("trackForm").addEventListener("submit", async e => {
 const pin = () => sessionStorage.getItem("rv_pin") || "";
 function openPin(){ $("pinMsg").classList.add("hidden"); $("pinInput").value = ""; $("pinModal").classList.add("on"); setTimeout(() => $("pinInput").focus(), 50); }
 function closePin(){ $("pinModal").classList.remove("on"); }
-function logout(){ sessionStorage.removeItem("rv_pin"); S.admin = null; $("admin").classList.add("hidden"); toast("Logged out."); }
-$("adminBtn").addEventListener("click", () => pin() ? $("admin").scrollIntoView() : openPin());
+function logout(){ sessionStorage.removeItem("rv_pin"); S.admin = null; location.hash = "#/"; toast("Logged out."); }
+$("adminBtn").addEventListener("click", () => pin() ? (location.hash = "#/admin") : openPin());
 $("pinCancel").addEventListener("click", closePin);
 $("logoutBtn").addEventListener("click", logout);
 document.addEventListener("keydown", e => { if(e.key === "Escape"){ closePin(); $("lb").classList.remove("on"); } });
-window.addEventListener("hashchange", () => { if(location.hash === "#admin" && !pin()) openPin(); });
+window.addEventListener("hashchange", route);
 
 async function loadAdmin(){
   const d = await post({action:"adminData", pin:pin()});
-  S.admin = d; $("admin").classList.remove("hidden"); renderAdmin();
+  S.admin = d; renderAdmin(); route();
 }
 $("pinForm").addEventListener("submit", async e => {
   e.preventDefault();
   const v = $("pinInput").value, b = $("pinSubmit"); if(!v) return;
   b.disabled = true; b.textContent = "Checking…"; sessionStorage.setItem("rv_pin", v);
-  try{ await loadAdmin(); closePin(); $("admin").scrollIntoView(); }
+  try{ await loadAdmin(); closePin(); location.hash = "#/admin"; }
   catch(err){ sessionStorage.removeItem("rv_pin"); $("pinMsg").textContent = err.message; $("pinMsg").classList.remove("hidden"); }
   finally{ b.disabled = false; b.textContent = "Log in"; }
 });
@@ -363,10 +419,11 @@ function renderAdmin(){
     <div class="ctl"><label class="f">Note for client (shown in tracking)<textarea class="a-nc">${esc(x.CatatanClient)}</textarea></label><label class="f">Internal note (private)<textarea class="a-ni">${esc(x.CatatanInternal)}</textarea></label></div>
     <div style="display:flex;gap:10px"><button class="btn sm" data-a="save" type="button">Save</button><button class="btn sm crim" data-a="del" type="button">Delete</button></div>
   </div>`).join("") : '<div class="empty">No orders yet.</div>';
-  $("aPf").innerHTML = S.admin.portfolio.map(p => `<div class="pfrow"><span>${esc(p.Judul)} <small style="color:var(--mute)">${esc(p.Kategori)}</small></span><button class="btn sm crim" data-pdel="${esc(p.ID)}" type="button">Delete</button></div>`).join("") || '<div class="empty">No artwork yet.</div>';
+  $("aSv").innerHTML = S.services.map(s => `<div class="pfrow"><span>${esc(s.Nama)}</span><button class="btn sm crim" data-sdel="${esc(s.ID)}" type="button">Delete</button></div>`).join("") || '<div class="empty">No services yet.</div>';
+  $("aPf").innerHTML = S.admin.portfolio.map(p => `<div class="pfrow"><span>${esc(p.Judul)} ${tags(p).map(x => '<span class="tag">' + esc(x) + '</span>').join("")}</span><button class="btn sm crim" data-pdel="${esc(p.ID)}" type="button">Delete</button></div>`).join("") || '<div class="empty">No artwork yet.</div>';
 }
 async function adminDo(payload, okMsg){
-  try{ await post({...payload, pin:pin()}); toast(okMsg); await Promise.all([loadAdmin(), loadPublic()]); }
+  try{ await post({...payload, pin:pin()}); toast(okMsg); await loadPublic(); await loadAdmin(); }
   catch(err){ toast(err.message, true); if(/PIN/i.test(err.message)) logout(); }
 }
 $("aOrders").addEventListener("click", e => {
@@ -377,19 +434,28 @@ $("aOrders").addEventListener("click", e => {
     Pembayaran:r.querySelector(".a-pay").value, Deadline:r.querySelector(".a-dl").value, CatatanClient:r.querySelector(".a-nc").value, CatatanInternal:r.querySelector(".a-ni").value}, ID + " saved.");
 });
 $("goalForm").addEventListener("submit", e => { e.preventDefault(); adminDo({action:"setGoal", Bulan:new Date().toISOString().slice(0,7), Target:num($("gTarget").value)}, "Target saved."); });
+$("svForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const Nama = $("sName").value.trim(), Gambar = $("sImg").value.trim();
+  if(!Nama){ toast("Service name is required.", true); return; }
+  if(Gambar && !safeUrl(Gambar)){ toast("Image link must start with https://", true); return; }
+  adminDo({action:"addService", Nama, Deskripsi:$("sDesc").value, Gambar}, "Service added.");
+  $("svForm").reset();
+});
+$("aSv").addEventListener("click", e => { const b = e.target.closest("[data-sdel]"); if(b && confirm("Delete this service? Artwork tagged with it stays in the portfolio.")) adminDo({action:"deleteService", ID:b.dataset.sdel}, "Service deleted."); });
 $("pfForm").addEventListener("submit", e => {
   e.preventDefault();
-  if(!$("pTitle").value.trim() || !safeUrl($("pImg").value.trim())){ toast("Title and an https image link are required.", true); return; }
-  adminDo({action:"addPortfolio", Judul:$("pTitle").value, Kategori:$("pCat").value, Gambar:$("pImg").value.trim(), Deskripsi:$("pDesc").value}, "Artwork added.");
+  const sel = [...document.querySelectorAll("#pTags input:checked")].map(i => i.value);
+  if(!$("pTitle").value.trim() || !safeUrl($("pImg").value.trim()) || !sel.length){ toast("Title, an https image link and at least one service are required.", true); return; }
+  adminDo({action:"addPortfolio", Judul:$("pTitle").value, Kategori:sel.join("|"), Gambar:$("pImg").value.trim(), Deskripsi:$("pDesc").value}, "Artwork added.");
   $("pfForm").reset();
 });
 $("aPf").addEventListener("click", e => { const b = e.target.closest("[data-pdel]"); if(b && confirm("Delete this artwork?")) adminDo({action:"deletePortfolio", ID:b.dataset.pdel}, "Artwork deleted."); });
 
 /* ---- init ---- */
 $("yr").textContent = new Date().getFullYear();
-renderServices(); loadPublic();
-if(pin()) loadAdmin().catch(() => sessionStorage.removeItem("rv_pin"));
-else if(location.hash === "#admin") openPin();
+renderServices(); route(); loadPublic();
+if(pin()) loadAdmin().catch(() => { sessionStorage.removeItem("rv_pin"); route(); });
 </script>
 </body>
 </html>
