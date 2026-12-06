@@ -147,7 +147,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <label class="f">Reference links (one per line: Drive, Imgur, Pinterest, etc.)<textarea id="fRefs" maxlength="1500" style="min-height:80px"></textarea></label>
   <div class="row2">
     <label class="f">Target deadline<input id="fDeadline" type="date"><span style="font-size:.78rem">An early target. The studio will confirm it again.</span></label>
-    <label class="f">Additional notes<input id="fNotes" maxlength="500"></label>
+    <label class="f">Agreed price in Rp (optional)<input id="fPrice" type="number" min="0" step="1000" inputmode="numeric" placeholder="Leave empty to discuss with the studio"></label>
   </div>
   <label class="agree"><input id="fAgree" type="checkbox"><span>I understand that submitting does not mean the order is accepted, that price and details are confirmed with the studio, and that the deadline is an estimate until approved.</span></label>
   <div><button class="btn crim" id="submitBtn" type="submit">Submit Order</button></div>
@@ -290,7 +290,7 @@ $("orderForm").addEventListener("submit", async e => {
   const b = $("submitBtn"); b.disabled = true; b.textContent = "Sending…"; m.innerHTML = "";
   try{
     const d = await post({action:"createOrder", Client, Email, Discord:$("fDiscord").value, Kontak:$("fContact").value, Service:svc.join(", "), Detail,
-      Referensi:$("fRefs").value, Deadline:$("fDeadline").value, Catatan:$("fNotes").value, Agree:true});
+      Referensi:$("fRefs").value, Deadline:$("fDeadline").value, Catatan:Harga:num($("fPrice").value), Agree:true});
     m.innerHTML = `<div class="note">Your request is received and waiting for review. Order number: <strong>${esc(d.ID)}</strong>. Keep it with your email to track the order.</div>`;
     $("orderForm").reset();
   }catch(err){ m.innerHTML = `<div class="note err">Could not send the order: ${esc(err.message)}</div>`; }
