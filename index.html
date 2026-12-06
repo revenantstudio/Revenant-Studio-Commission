@@ -142,7 +142,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <label class="f">Discord username<input id="fDiscord" maxlength="80"></label>
     <label class="f">Other contact<input id="fContact" maxlength="120"></label>
   </div>
-  <div class="f"><span>Services * (pick one or more)</span><div id="fSvc" class="svc"></div></div>
+  <div class="f"><span>Services * (pick one or more)</span><label class="f">Service *
+  <select id="fSvc">
+    <option value="">Choose a service…</option>
+    <option>Full Illustration</option><option>Sketch Only</option><option>Rendering Only</option><option>Cutting</option>
+    <option>Line Art</option><option>Splash Art</option><option>Eyebanner</option><option>Background</option>
+  </select>
+</label>
   <label class="f">Project brief *<textarea id="fBrief" maxlength="3000" placeholder="Describe your project, concept, references, character details, preferred style, and other important information..."></textarea></label>
   <label class="f">Reference links (one per line: Drive, Imgur, Pinterest, etc.)<textarea id="fRefs" maxlength="1500" style="min-height:80px"></textarea></label>
   <div class="row2">
@@ -248,11 +254,11 @@ async function loadPublic(){
 }
 function renderServices(){
   $("svcGrid").innerHTML = SERVICES.map(s => `<article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.p}"/></svg></div><h3>${s.n}</h3><p>${s.d}</p><button class="btn sm" data-svc="${s.n}" type="button">Order This Service</button></article>`).join("");
-  $("fSvc").innerHTML = SERVICES.map(s => `<label><input type="checkbox" value="${s.n}">${s.n}</label>`).join("");
+  = SERVICES.map(s => `<label><input type="checkbox" value="${s.n}">${s.n}</label>`).join("");
 }
 $("svcGrid").addEventListener("click", e => {
   const b = e.target.closest("[data-svc]"); if(!b) return;
-  document.querySelectorAll("#fSvc input").forEach(i => i.checked = i.value === b.dataset.svc);
+  document.$("fSvc").value = b.dataset.svc;.forEach(i => i.checked = i.value === b.dataset.svc);
   $("order").scrollIntoView(); $("fName").focus({preventScroll:true});
 });
 function renderPortfolio(){
@@ -283,7 +289,7 @@ function renderQueue(fail){
 /* ---- order + tracking ---- */
 $("orderForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const svc = [...document.querySelectorAll("#fSvc input:checked")].map(i => i.value);
+  const svc = [...document.querySelectorAll("const svc = $("fSvc").value ? [$("fSvc").value] : [];")].map(i => i.value);
   const Client = $("fName").value.trim(), Email = $("fEmail").value.trim(), Detail = $("fBrief").value.trim(), m = $("orderMsg");
   if(!Client || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(Email) || !svc.length || !Detail){ m.innerHTML = '<div class="note err">Please fill name, a valid email, at least one service and the project brief.</div>'; return; }
   if(!$("fAgree").checked){ m.innerHTML = '<div class="note err">Please tick the agreement before submitting.</div>'; return; }
