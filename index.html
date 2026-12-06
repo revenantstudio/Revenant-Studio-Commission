@@ -230,6 +230,7 @@ const num = v => parseInt(String(v ?? "").replace(/[^\d]/g,""),10) || 0;
 const pct = v => Math.min(100, Math.max(0, num(v)));
 const rp = n => "Rp " + num(n).toLocaleString("id-ID");
 const safeUrl = u => /^https:\/\//i.test(u) ? u : "";
+  const imgUrl = u => { u = safeUrl(u); const m = u.match(/drive\.google\.com\/(?:file\/d\/|.*[?&]id=)([\w-]+)/); return m ? "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1600" : u; };
 const S = {queue:[],portfolio:[],cat:"All",admin:null};
 
 function toast(m, err){ const t = $("toast"); t.textContent = m; t.className = "toast on" + (err ? " err" : ""); clearTimeout(toast.t); toast.t = setTimeout(() => t.className = "toast", 3200); }
@@ -264,13 +265,13 @@ function renderPortfolio(){
   const cats = ["All", ...new Set(S.portfolio.map(p => p.Kategori).filter(Boolean))];
   $("pfChips").innerHTML = cats.map(c => `<button class="chip ${c===S.cat?"on":""}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`).join("");
   const list = S.portfolio.filter(p => S.cat === "All" || p.Kategori === S.cat);
-  $("pfGrid").innerHTML = list.length ? list.map(p => `<button type="button" data-pf="${esc(p.ID)}"><img loading="lazy" src="${esc(safeUrl(p.Gambar))}" alt="${esc(p.Judul)}"><span>${esc(p.Judul)}</span></button>`).join("") : '<div class="empty" style="grid-column:1/-1">Portfolio will appear here soon.</div>';
+  $("pfGrid").innerHTML = list.length ? list.map(p => `<button type="button" data-pf="${esc(p.ID)}"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(imgUrl(p.Gambar))}" alt="${esc(p.Judul)}"><span>${esc(p.Judul)}</span></button>`).join("") : '<div class="empty" style="grid-column:1/-1">Portfolio will appear here soon.</div>';
 }
 $("pfChips").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if(b){ S.cat = b.dataset.cat; renderPortfolio(); } });
 $("pfGrid").addEventListener("click", e => {
   const b = e.target.closest("[data-pf]"); if(!b) return;
   const p = S.portfolio.find(x => String(x.ID) === b.dataset.pf); if(!p) return;
-  $("lbImg").src = safeUrl(p.Gambar); $("lbImg").alt = p.Judul; $("lbT").textContent = p.Judul; $("lbD").textContent = p.Deskripsi || ""; $("lb").classList.add("on");
+$("lbImg").referrerPolicy = "no-referrer"; $("lbImg").src = imgUrl(p.Gambar); $("lbImg").alt = p.Judul; $("lbT").textContent = p.Judul; $("lbD").textContent = p.Deskripsi || ""; $("lb").classList.add("on");
 });
 $("lb").addEventListener("click", () => $("lb").classList.remove("on"));
 
