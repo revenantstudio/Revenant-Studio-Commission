@@ -201,17 +201,58 @@ footer .brand .logo{width:110px;height:21px}
 .totop{position:fixed;right:18px;bottom:18px;z-index:40;width:44px;height:44px;border:0;background:linear-gradient(100deg,#a50f17,#ee2630);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
 .totop.on{opacity:1;pointer-events:auto;transform:none}
 /* invoice */
-.paper{position:relative;background:#fff;color:#111;border:2px solid #ee4545;max-width:760px;margin:0 auto;padding:34px 34px 30px;font-family:Inter,system-ui,sans-serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.paper>*{position:relative}.paper>.pbg{position:absolute;inset:0 0 auto 0;height:340px;background-size:cover;background-position:center top;opacity:.4;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
-.ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.pbrand{font-weight:800;font-size:1.05rem}.ptitle{font-weight:800;font-size:clamp(3rem,11vw,4.6rem);line-height:.95;letter-spacing:-.03em;margin-top:4px}
-.pno{font-weight:900;font-size:clamp(3rem,11vw,4.6rem);line-height:.9;letter-spacing:-.05em}
-.pdate{text-align:right;margin-top:8px}.pto{margin:16px 0 18px;font-size:.95rem}.pto b{display:block;font-size:1.05rem;text-transform:uppercase}
-.pbox{border-radius:26px;padding:18px 26px 20px;margin-bottom:14px;color:#fff;background:#ff2d2d}.pbox.maroon{background:#7d2d2f}
-.plabel{text-align:right;font-weight:800;letter-spacing:.4em;font-size:1.05rem;margin:0 18px 10px}
-.prow{display:grid;grid-template-columns:1fr 14px auto;gap:10px;padding:3px 0;font-size:.98rem}.prow span:last-child{text-align:right}
-.prow.total{font-weight:700;margin-top:12px;padding-top:12px}
-.ppay h4{font-size:1.1rem;font-weight:800;text-transform:uppercase;margin:22px 0 6px}.ppay p{font-size:.98rem}
+.paper{position:relative;background:#fff;color:#16161a;max-width:820px;margin:0 auto;font-family:Inter,system-ui,sans-serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.phead{position:relative;background:#0b0b0d;color:#fff;padding:30px 34px 78px;clip-path:polygon(0 0,100% 0,100% 68%,0 100%);overflow:hidden}
+.phead .pbg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.3}
+.phead::after{content:"";position:absolute;right:-50px;top:0;bottom:0;width:250px;background:linear-gradient(180deg,#ee2630,#6e0b12);transform:skewX(-18deg);opacity:.92}
+.ptop{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.plogo{width:210px;aspect-ratio:5.1905;background:var(--logo) left center/contain no-repeat;filter:brightness(1.35)}
+.pright{text-align:right}
+.ptitle{font-family:'Exo 2',Inter,sans-serif;font-style:italic;font-weight:800;font-size:clamp(2.2rem,8vw,3.4rem);letter-spacing:.06em;line-height:1}
+.pno{font-weight:800;font-size:1.05rem;letter-spacing:.22em;margin-top:6px}.pdate{opacity:.9;font-size:.9rem;margin-top:2px}
+.pbody{position:relative;padding:0 34px 30px;margin-top:-34px}
+.pmeta{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin-bottom:20px}
+.pmeta small{display:block;color:#7a7a84;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}.pmeta b{font-size:1.25rem;text-transform:uppercase}
+.pstamp{display:inline-block;font-family:'Exo 2',Inter,sans-serif;font-style:italic;font-weight:800;letter-spacing:.14em;padding:4px 16px;border:2px solid;transform:rotate(-4deg)}
+.pstamp.paid{color:#1f9d55;border-color:#1f9d55}.pstamp.unpaid{color:#d4141c;border-color:#d4141c}
+.ptable{border-top:3px solid #ee2630}
+.ptable .th,.ptable .tr{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:11px 4px}
+.ptable .th{font-size:.7rem;letter-spacing:.16em;color:#7a7a84;text-transform:uppercase;border-bottom:1px solid #e6e3e3}
+.ptable .tr{border-bottom:1px solid #eeecec;font-size:.98rem}
+.ptable .tr span:last-child,.ptable .th span:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.pidx{display:grid;place-items:center;width:28px;height:24px;background:#ee2630;color:#fff;font-size:.78rem;font-weight:700;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}.pidx.add{background:#7d2d2f}
+.psec{margin:14px 0 2px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#7d2d2f;font-weight:700}
+.ptotals{margin:18px 0 0 auto;width:min(100%,380px)}.ptotals .r{display:flex;justify-content:space-between;padding:6px 4px;font-size:.95rem}
+.pgrand{margin-top:8px;background:linear-gradient(100deg,#8f0d15,#ee2630);color:#fff;padding:14px 26px;display:flex;justify-content:space-between;align-items:center;clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%)}
+.pgrand span{font-style:italic;font-weight:800;letter-spacing:.14em;font-size:.8rem}.pgrand b{font-size:1.5rem}
+.ppay{margin-top:26px;border-left:4px solid #ee2630;background:#f6f4f4;padding:16px 20px;font-size:.96rem;line-height:1.7}
+.plab{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;margin-bottom:4px}
+.pfoot{margin-top:24px;background:#0b0b0d;color:#c9c9cf;text-align:center;font-size:.78rem;padding:12px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:560px){.phead,.pbody{padding-left:20px;padding-right:20px}.plogo{width:150px}}
+/* popup invoice */
+.im{position:fixed;inset:0;z-index:65;display:none;align-items:center;justify-content:center;padding:14px}.im.on{display:flex}
+.imbg{position:absolute;inset:0;background:rgba(0,0,0,.74)}
+.impanel{position:relative;width:min(860px,100%);max-height:94vh;display:flex;flex-direction:column;gap:10px}
+.imbar{display:flex;justify-content:flex-end;gap:8px}.imscroll{overflow:auto;flex:1;box-shadow:0 20px 70px rgba(0,0,0,.6)}
+/* service row */
+#svcGrid{display:grid;grid-template-columns:1fr;gap:16px}
+.svcrow{display:grid;grid-template-columns:minmax(0,42%) 1fr;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden;cursor:pointer;transition:border-color .2s}
+.svcrow:hover{border-color:var(--gold)}
+.sthumb{aspect-ratio:19/6;align-self:center;margin:18px 0 18px 18px;background:linear-gradient(135deg,var(--panel2),var(--panel));display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.sthumb.big{margin:0 0 22px}.sthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.sthumb svg{width:44px;height:44px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.sbody{padding:18px 22px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.stitle{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.stitle h3{font-size:1.15rem}
+.sprice{color:var(--text);font-size:1.05rem;font-weight:600}
+.sbody p,.sbody ul{color:var(--mute);font-size:.9rem}.sbody ul{padding-left:18px}.inc{color:var(--mute);font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+.sbody .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.spill{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 12px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.spill.o{background:var(--ok);color:#06210f}.spill.c{background:var(--crim-l);color:#fff}
+.svcrow.closed .sthumb{filter:grayscale(1);opacity:.55}.btn:disabled{opacity:.5;cursor:not-allowed}
+.svchead1{display:grid;grid-template-columns:1fr auto;gap:24px;margin-bottom:34px;align-items:start}
+@media(max-width:760px){.svcrow{grid-template-columns:1fr}.sthumb{margin:0;border:0}.svchead1{grid-template-columns:1fr}}
+.pfrow{flex-wrap:wrap;align-items:center}
+.inv-ords{display:grid;gap:4px}.chk{display:flex;gap:8px;align-items:center;font-size:.85rem}.chk input{width:auto}
 /* invoice di dashboard admin */
 details.inv{border-top:1px dashed var(--line);padding-top:10px}details.inv summary{cursor:pointer;color:var(--gold);font-weight:600}
 .irow{display:grid;grid-template-columns:1fr 130px 40px;gap:8px;margin-bottom:6px}.inv h5{font-size:.8rem;color:var(--mute);margin:12px 0 6px;font-weight:600}
@@ -219,15 +260,17 @@ details.inv{border-top:1px dashed var(--line);padding-top:10px}details.inv summa
 @media(max-width:520px){.irow{grid-template-columns:1fr 96px 40px}}
 @media print{
  html,body{background:#fff!important}
- header.top,footer,.noprint,.toast,.modal,.lb,.totop{display:none!important}
- .page{display:none!important}.page[data-page="invoice"]{display:block!important}
- #invoicePage{padding:0!important}#invoicePage .wrap{max-width:none;padding:0}.paper{max-width:none}
+ body>*:not(#im){display:none!important}
+ #im{position:static!important;display:block!important;padding:0}
+ .imbg,.imbar{display:none!important}.impanel{width:auto!important;max-height:none!important;display:block!important}
+ .imscroll{overflow:visible!important;box-shadow:none!important}.paper{max-width:none}
  @page{size:A4;margin:8mm}
 }
 
 /* ===== Papan antrean (kanban), panel detail, portofolio di Home ===== */
 .sec-head::after{order:2}.sec-head>.btn{order:3}
 .board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:14px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity;align-items:start}
+.board.wrapgrid{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));overflow-x:visible}
 .bcol{background:var(--panel);border:1px solid var(--line);scroll-snap-align:start;min-height:150px;transition:border-color .2s,background .2s}
 .bcol.over{border-color:var(--gold);background:var(--panel2)}
 .bhead{text-align:center;padding:16px 10px 12px;border-bottom:1px solid var(--line)}
@@ -249,6 +292,7 @@ details.inv{border-top:1px dashed var(--line);padding-top:10px}details.inv summa
 .dwrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}.dwrow span{color:var(--mute)}.dwrow b{text-align:right}
 .dwnote{margin-top:22px;font-size:.82rem;color:var(--mute)}.dwnote a{color:var(--gold)}
 .dwscroll .ord{border:0;padding:0;background:none}
+.dwscroll .ord .h{padding-right:48px}.dwscroll .track div{min-width:62px;font-size:.68rem}
 </style>
 </head>
 <body>
@@ -273,8 +317,6 @@ details.inv{border-top:1px dashed var(--line);padding-top:10px}details.inv summa
 
 <section id="svcPage" class="page" data-page="service"><div class="wrap"><a class="back" href="#/services">&larr; All services</a><div id="svcDetail"></div></div></section>
 
-<section id="invoicePage" class="page" data-page="invoice"><div class="wrap"><div id="invDoc"></div></div></section>
-
 <section id="portfolio" class="page" data-page="portfolio"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>Portfolio</h2></div>
   <div id="pfChips" class="chips"></div><div id="pfGrid" class="pf"></div></div></section>
 
@@ -291,14 +333,14 @@ details.inv{border-top:1px dashed var(--line);padding-top:10px}details.inv summa
   <label class="f">Reference links (one per line: Drive, Imgur, Pinterest, etc.)<textarea id="fRefs" maxlength="1500" style="min-height:80px"></textarea></label>
   <div class="row2">
     <label class="f">Target deadline<input id="fDeadline" type="date"><span style="font-size:.78rem">An early target. The studio will confirm it again.</span></label>
-    <label class="f">Agreed price in Rp *<input id="fPrice" type="number" min="1" step="1000" inputmode="numeric" placeholder="e.g. 300000"></label>
+    <label class="f">Starting price<input id="fPrice" readonly placeholder="Choose a service first"><span style="font-size:.78rem">The final price is agreed with the studio before work starts.</span></label>
   </div>
   <label class="agree"><input id="fAgree" type="checkbox"><span>I understand that submitting does not mean the order is accepted, that price and details are confirmed with the studio, and that the deadline is an estimate until approved.</span></label>
   <div><button class="btn crim" id="submitBtn" type="submit">Submit Order</button></div>
   <div id="orderMsg" role="status" aria-live="polite"></div>
 </form></div></section>
 
-<section id="queue" class="page" data-page="home queue"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>Commission Queue</h2></div><div id="qNote"></div><div id="qCols" class="board"></div></div></section>
+<section id="queue" class="page" data-page="queue"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>Commission Queue</h2></div><div id="qNote"></div><div id="qCols" class="board"></div></div></section>
 
 <section id="tracking" class="page" data-page="tracking"><div class="wrap"><div class="sec-head"><span class="diamond"></span><h2>Client Order Tracking</h2></div>
 <form id="trackForm" class="stack" novalidate>
@@ -321,9 +363,11 @@ details.inv{border-top:1px dashed var(--line);padding-top:10px}details.inv summa
   <div id="aOrders"><p class="about">Orders are managed on the <a href="#/queue" style="color:var(--gold)">Queue board</a>: drag a card to another stage, or click it to edit details, payment and invoice.</p></div>
   <h3 style="margin:28px 0 12px;font-size:1.05rem;color:var(--gold)">Services</h3>
   <form id="svForm" class="box" style="display:grid;gap:10px">
-    <div class="row2"><label class="f">Service name<input id="sName" maxlength="60"></label><label class="f">Preview image link (optional, https://...)<input id="sImg"></label></div>
-    <label class="f">Short description<input id="sDesc" maxlength="300"></label>
-    <div><button class="btn sm" type="submit">Add service</button></div>
+    <div class="row2"><label class="f">Service name<input id="sName" maxlength="60"></label><label class="f">Starting price (Rp)<input id="sPrice" type="number" min="0" step="1000"></label></div>
+    <label class="f">Thumbnail link (landscape 19:6, e.g. 1900 x 600 px, https://...)<input id="sImg"></label>
+    <label class="f">Description (one line per bullet)<textarea id="sDesc" maxlength="800" style="min-height:90px"></textarea></label>
+    <label class="f">Order status<select id="sStatus"><option>Open</option><option>Closed</option></select></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="svSubmit" type="submit">Add service</button><button class="btn sm crim hidden" id="svCancel" type="button">Cancel edit</button></div>
   </form>
   <div id="aSv" style="margin:10px 0 0"></div>
   <h3 style="margin:28px 0 12px;font-size:1.05rem;color:var(--gold)">Portfolio</h3>
@@ -353,12 +397,13 @@ details.inv{border-top:1px dashed var(--line);padding-top:10px}details.inv summa
   </form>
 </div>
 <div class="lb" id="lb"><figure><img id="lbImg" alt=""><figcaption><b id="lbT"></b><br><span id="lbD"></span><br><small id="lbTags"></small> <small id="lbCount"></small></figcaption></figure><button class="lbnav lbprev" id="lbPrev" type="button" aria-label="Previous">&#8249;</button><button class="lbnav lbnext" id="lbNext" type="button" aria-label="Next">&#8250;</button><button class="lbnav lbx" type="button" aria-label="Close">&times;</button></div>
+<div class="im" id="im" aria-hidden="true"><div class="imbg" data-imclose></div><div class="impanel" role="dialog" aria-modal="true" aria-label="Invoice"><div class="imbar"><button class="btn sm crim" data-print type="button">Download / Print PDF</button><button class="btn sm" data-imclose type="button">Close</button></div><div class="imscroll" id="imBody"></div></div></div>
 <div class="dw" id="dw" aria-hidden="true"><div class="dwbg" data-dwclose></div><aside class="dwpanel" role="dialog" aria-modal="true" aria-label="Order details"><button class="dwx" type="button" data-dwclose aria-label="Close">&times;</button><div class="dwscroll" id="dwBody"></div></aside></div>
 <button class="totop" id="toTop" type="button" aria-label="Back to top">&uarr;</button>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbza1i0-TKXNZW3if71_O03DHOBAXlq-4caO065T7LX4fegHTVX5beSeJVakE6Uwif3kTw/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyr3VpDaoLCz0JVRa9CGuruyBLjcQmey1C-xSYPoWS5qCWtrojfMFMmhdBNYE1KnoyEnw/exec";
 
 const SERVICES = [
  {n:"Full Illustration",d:"A fully colored illustration with polished rendering and a finished composition.",p:"M12 2l9 10-9 10L3 12z M12 7l4.5 5-4.5 5L7.5 12z"},
@@ -380,7 +425,7 @@ const pct = v => Math.min(100, Math.max(0, num(v)));
 const rp = n => "Rp " + num(n).toLocaleString("id-ID");
 const safeUrl = u => /^https:\/\//i.test(u) ? u : "";
 const imgUrl = (u, w) => { u = safeUrl(u); const m = u.match(/drive\.google\.com\/(?:file\/d\/|.*[?&]id=)([\w-]+)/); return m ? "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w" + (w || 1600) : u; };
-const S = {queue:[],portfolio:[],cat:"All",admin:null,services:SERVICES.map((s,i) => ({ID:"SV-"+(i+1),Nama:s.n,Deskripsi:s.d,Gambar:""}))};
+const S = {queue:[],portfolio:[],cat:"All",admin:null,services:SERVICES.map((s,i) => ({ID:"SV-"+(i+1),Nama:s.n,Deskripsi:s.d,Gambar:"",Harga:0,Status:"Open"}))};
 
 function toast(m, err){ const t = $("toast"); t.textContent = m; t.className = "toast on" + (err ? " err" : ""); clearTimeout(toast.t); toast.t = setTimeout(() => t.className = "toast", 3200); }
 async function post(p){
@@ -402,17 +447,31 @@ async function loadPublic(){
   }catch(e){ S.queue = []; S.portfolio = []; fail = e.message; }
   S.loaded = true; renderServices(); renderQueue(fail); renderPortfolio(); route();
 }
+const svcDesc = s => {
+  const lines = String(s.Deskripsi || "").split(/\n+/).map(x => x.trim()).filter(Boolean);
+  return lines.length > 1 ? `<span class="inc">Includes</span><ul>${lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : `<p>${esc(lines[0] || "")}</p>`;
+};
+const svcPrice = s => num(s.Harga) ? "From " + rp(s.Harga) : "Price on request";
+function syncPrice(){ const s = S.services.find(x => x.Nama === $("fSvc").value); $("fPrice").value = !s ? "" : (num(s.Harga) ? rp(s.Harga) : "To be discussed"); }
 function renderServices(){
   const glyph = n => (SERVICES.find(s => s.n === n) || {}).p || "M12 2l9 10-9 10L3 12z";
-  $("svcGrid").innerHTML = S.services.length ? S.services.map(s => `<article class="card go" data-go="${esc(s.ID)}"><div class="ico">${safeUrl(s.Gambar) ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(imgUrl(s.Gambar))}" alt="">` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${glyph(s.Nama)}"/></svg>`}</div><h3>${esc(s.Nama)}</h3><p>${esc(s.Deskripsi)}</p><div class="row"><a class="btn sm" href="#/service/${esc(s.ID)}">View works</a><button class="btn sm crim" data-svc="${esc(s.Nama)}" type="button">Order This Service</button></div></article>`).join("") : '<div class="empty">No services yet.</div>';
+  const card = s => {
+    const closed = s.Status === "Closed";
+    return `<article class="svcrow go${closed ? " closed" : ""}" data-go="${esc(s.ID)}"><div class="sthumb">${safeUrl(s.Gambar) ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(imgUrl(s.Gambar))}" alt="">` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${glyph(s.Nama)}"/></svg>`}</div>
+      <div class="sbody"><div class="stitle"><h3>${esc(s.Nama)}</h3><span class="spill ${closed ? "c" : "o"}">${closed ? "Closed" : "Open"}</span></div>
+      <div class="sprice">${svcPrice(s)}</div>${svcDesc(s)}
+      <div class="row"><button class="btn crim" data-svc="${esc(s.Nama)}" type="button"${closed ? " disabled" : ""}>${closed ? "Closed" : "Start request"}</button><a class="btn" href="#/service/${esc(s.ID)}">View works</a></div></div></article>`;
+  };
+  $("svcGrid").innerHTML = S.services.length ? S.services.map(card).join("") : '<div class="empty">No services yet.</div>';
   const sel = $("fSvc"), cur = sel.value;
-  sel.innerHTML = '<option value="">Choose a service…</option>' + S.services.map(s => `<option>${esc(s.Nama)}</option>`).join("");
-  sel.value = cur;
+  sel.innerHTML = '<option value="">Choose a service…</option>' + S.services.map(s => { const c = s.Status === "Closed"; return `<option value="${esc(s.Nama)}"${c ? " disabled" : ""}>${esc(s.Nama)}${c ? " (closed)" : ""}</option>`; }).join("");
+  sel.value = cur; syncPrice();
   const tg = $("pTags"); if(tg) tg.innerHTML = S.services.map(s => `<label><input type="checkbox" value="${esc(s.Nama)}">${esc(s.Nama)}</label>`).join("");
 }
+$("fSvc").addEventListener("change", syncPrice);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-svc]");
-  if(b){ $("fSvc").value = b.dataset.svc; location.hash = "#/order"; return; }
+  if(b){ $("fSvc").value = b.dataset.svc; syncPrice(); location.hash = "#/order"; return; }
   const c = e.target.closest("[data-go]");
   if(c && !e.target.closest("a,button")) location.hash = "#/service/" + c.dataset.go;
 });
@@ -429,7 +488,11 @@ function renderDetail(id){
   const s = S.services.find(x => x.ID === id), box = $("svcDetail");
   if(!s){ box.innerHTML = '<div class="empty">This service could not be found.</div>'; return; }
   document.title = s.Nama + " | Revenant Studio";
-  box.innerHTML = `<div class="svchead"><div><h2 style="color:var(--gold);margin-bottom:10px">${esc(s.Nama)}</h2><p class="about">${esc(s.Deskripsi)}</p><div class="cta"><button class="btn crim" data-svc="${esc(s.Nama)}" type="button">Order This Service</button></div></div>${safeUrl(s.Gambar) ? `<img referrerpolicy="no-referrer" src="${esc(imgUrl(s.Gambar))}" alt="${esc(s.Nama)}">` : ""}</div><div class="sec-head"><span class="diamond"></span><h2>Works</h2></div><div class="pf">${pfHtml(S.portfolio.slice().reverse().filter(p => tags(p).includes(s.Nama)), "No artwork for this service yet.")}</div>`;
+  const closed = s.Status === "Closed";
+  box.innerHTML = `${safeUrl(s.Gambar) ? `<div class="sthumb big"><img referrerpolicy="no-referrer" src="${esc(imgUrl(s.Gambar))}" alt="${esc(s.Nama)}"></div>` : ""}
+    <div class="svchead1"><div class="sbody" style="padding:0"><div class="stitle"><h2 style="color:var(--gold)">${esc(s.Nama)}</h2><span class="spill ${closed ? "c" : "o"}">${closed ? "Closed" : "Open"}</span></div><div class="sprice">${svcPrice(s)}</div>${svcDesc(s)}</div>
+    <div><button class="btn crim" data-svc="${esc(s.Nama)}" type="button"${closed ? " disabled" : ""}>${closed ? "Closed" : "Start request"}</button></div></div>
+    <div class="sec-head"><span class="diamond"></span><h2>Works</h2></div><div class="pf">${pfHtml(S.portfolio.slice().reverse().filter(p => tags(p).includes(s.Nama)), "No artwork for this service yet.")}</div>`;
 }
 const PAGES = ["home","services","portfolio","order","queue","tracking","about","admin","service","invoice"];
 function route(){
@@ -442,12 +505,13 @@ function route(){
   let page = m && m[1] ? m[1] : "home";
   const arg = m ? m[2] : "";
   if(!PAGES.includes(page)) page = "home";
+  const isInv = page === "invoice"; if(isInv) page = "tracking";
   if(page === "admin" && !S.admin){ if(!pin()) location.replace("#/"); return; }
   document.title = "Revenant Studio – Commission & Queue";
   document.querySelectorAll(".page").forEach(el => el.classList.toggle("on", el.dataset.page.split(" ").includes(page)));
   document.querySelectorAll("nav a[data-nav]").forEach(a => a.classList.toggle("cur", a.dataset.nav === (page === "service" ? "services" : page === "invoice" ? "tracking" : page)));
   if(page === "service") renderDetail(arg);
-  if(page === "invoice") loadInvoice(arg);
+  if(isInv && imFor !== arg) openInvoice(arg);
   if(route.last !== page + arg){ window.scrollTo(0, 0); route.last = page + arg; closeDrawer(); }
 }
 $("pfChips").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if(b){ S.cat = b.dataset.cat; renderPortfolio(); } });
@@ -476,6 +540,7 @@ function renderQueue(fail){
   const admin = !!S.admin, stages = admin ? STATUSES : ["Waiting List","In Progress","Revision","Completed"];
   const list = admin ? S.admin.orders : S.queue;
   $("qNote").innerHTML = admin ? '<div class="note" style="margin:0 0 14px">Admin mode: drag a card to another stage to change its status, or click a card to view and edit everything.</div>' : (S.qfail ? '<div class="note err" style="margin:0 0 14px">The queue could not be loaded right now.</div>' : "");
+  $("qCols").className = "board" + (admin ? " wrapgrid" : "");
   $("qCols").innerHTML = stages.map(st => {
     let items = list.filter(o => o.Status === st);
     if(st === "Completed" || st === "Cancelled") items = items.slice().reverse();
@@ -490,12 +555,12 @@ $("orderForm").addEventListener("submit", async e => {
   e.preventDefault();
   const svc = $("fSvc").value ? [$("fSvc").value] : [];
   const Client = $("fName").value.trim(), Kontak = $("fContact").value.trim(), Detail = $("fBrief").value.trim(), m = $("orderMsg");
-  if(!Client || !Kontak || !svc.length || !Detail || !num($("fPrice").value)){ m.innerHTML = '<div class="note err">Please fill your name, contact, a service, the agreed price and the project brief.</div>'; return; }
+  if(!Client || !Kontak || !svc.length || !Detail){ m.innerHTML = '<div class="note err">Please fill your name, contact, a service and the project brief.</div>'; return; }
   if(!$("fAgree").checked){ m.innerHTML = '<div class="note err">Please tick the agreement before submitting.</div>'; return; }
   const b = $("submitBtn"); b.disabled = true; b.textContent = "Sending…"; m.innerHTML = "";
   try{
     const d = await post({action:"createOrder", Client, Kontak, Service:svc.join(", "), Detail,
-      Referensi:$("fRefs").value, Deadline:$("fDeadline").value, Harga:num($("fPrice").value), Agree:true});
+      Referensi:$("fRefs").value, Deadline:$("fDeadline").value, Agree:true});
     m.innerHTML = `<div class="note">Your request is received and waiting for review. Order number: <strong>${esc(d.ID)}</strong>. Save the full code. You need it to track your order.</div>`;
     $("orderForm").reset();
   }catch(err){ m.innerHTML = `<div class="note err">Could not send the order: ${esc(err.message)}</div>`; }
@@ -512,7 +577,7 @@ $("trackForm").addEventListener("submit", async e => {
       <p style="color:var(--mute);font-size:.9rem">Deadline: ${o.Deadline ? esc(o.Deadline) + " (estimate until confirmed)" : "to be confirmed"}</p>
       <div class="track">${STAGES.map((s,i) => `<div class="${i<=idx?"on":""}">${s}</div>`).join("")}</div>
       <div class="bar"><i style="width:${p}%"></i></div><small style="color:var(--mute)">${p}% complete</small>
-      ${o.HasInvoice ? `<p style="margin-top:14px"><a class="btn sm crim" href="#/invoice/${esc(o.ID)}">View invoice</a></p>` : ""}
+      ${o.HasInvoice ? `<p style="margin-top:14px"><button class="btn sm crim" data-invview="${esc(o.ID)}" type="button">View invoice</button></p>` : ""}
       ${o.CatatanClient ? `<div class="note">${esc(o.CatatanClient)}</div>` : ""}</div>`;
   }catch(err){ out.innerHTML = `<div class="note err">${esc(err.message)}</div>`; }
   finally{ b.disabled = false; }
@@ -526,7 +591,7 @@ function logout(){ sessionStorage.removeItem("rv_pin"); S.admin = null; closeDra
 $("adminBtn").addEventListener("click", () => pin() ? (location.hash = "#/admin") : openPin());
 $("pinCancel").addEventListener("click", closePin);
 $("logoutBtn").addEventListener("click", logout);
-document.addEventListener("keydown", e => { if(e.key === "Escape"){ closePin(); closeDrawer(); $("lb").classList.remove("on"); } });
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ closePin(); closeInvoice(); closeDrawer(); $("lb").classList.remove("on"); } });
 window.addEventListener("hashchange", route);
 
 async function loadAdmin(){
@@ -554,7 +619,7 @@ function renderAdmin(){
     (target ? `<div class="stat" style="grid-column:1/-1"><span>${Math.min(100,Math.round(mon/target*100))}% of target reached, ${rp(Math.max(0,target-mon))} remaining</span><div class="bar"><i style="width:${Math.min(100,mon/target*100)}%"></i></div></div>` : "");
   $("gTarget").value = target || "";
   
-  $("aSv").innerHTML = S.services.map(s => `<div class="pfrow"><span>${esc(s.Nama)}</span><button class="btn sm crim" data-sdel="${esc(s.ID)}" type="button">Delete</button></div>`).join("") || '<div class="empty">No services yet.</div>';
+  $("aSv").innerHTML = S.services.map(s => { const c = s.Status === "Closed"; return `<div class="pfrow"><span>${esc(s.Nama)} <span class="tag">${num(s.Harga) ? rp(s.Harga) : "no price"}</span> <span class="spill ${c ? "c" : "o"}">${c ? "Closed" : "Open"}</span></span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-stoggle="${esc(s.ID)}" type="button">${c ? "Open orders" : "Close orders"}</button><button class="btn sm" data-sedit="${esc(s.ID)}" type="button">Edit</button><button class="btn sm crim" data-sdel="${esc(s.ID)}" type="button">Delete</button></span></div>`; }).join("") || '<div class="empty">No services yet.</div>';
   $("aPf").innerHTML = S.admin.portfolio.map(p => `<div class="pfrow"><span>${esc(p.Judul)} ${tags(p).map(x => '<span class="tag">' + esc(x) + '</span>').join("")}</span><button class="btn sm crim" data-pdel="${esc(p.ID)}" type="button">Delete</button></div>`).join("") || '<div class="empty">No artwork yet.</div>';
   renderQueue(); refreshDrawer();
 }
@@ -570,15 +635,26 @@ document.addEventListener("click", e => {
     Pembayaran:r.querySelector(".a-pay").value, Deadline:r.querySelector(".a-dl").value, CatatanClient:r.querySelector(".a-nc").value, CatatanInternal:r.querySelector(".a-ni").value}, ID + " saved.");
 });
 $("goalForm").addEventListener("submit", e => { e.preventDefault(); adminDo({action:"setGoal", Bulan:new Date().toISOString().slice(0,7), Target:num($("gTarget").value)}, "Target saved."); });
+function resetSvForm(){ S.editSv = null; $("svForm").reset(); $("svSubmit").textContent = "Add service"; $("svCancel").classList.add("hidden"); }
+$("svCancel").addEventListener("click", resetSvForm);
 $("svForm").addEventListener("submit", e => {
   e.preventDefault();
   const Nama = $("sName").value.trim(), Gambar = $("sImg").value.trim();
   if(!Nama){ toast("Service name is required.", true); return; }
   if(Gambar && !safeUrl(Gambar)){ toast("Image link must start with https://", true); return; }
-  adminDo({action:"addService", Nama, Deskripsi:$("sDesc").value, Gambar}, "Service added.");
-  $("svForm").reset();
+  const data = {Nama, Deskripsi:$("sDesc").value, Gambar, Harga:num($("sPrice").value), Status:$("sStatus").value};
+  if(S.editSv) adminDo({action:"updateService", ID:S.editSv, ...data}, "Service updated.");
+  else adminDo({action:"addService", ...data}, "Service added.");
+  resetSvForm();
 });
-$("aSv").addEventListener("click", e => { const b = e.target.closest("[data-sdel]"); if(b && confirm("Delete this service? Artwork tagged with it stays in the portfolio.")) adminDo({action:"deleteService", ID:b.dataset.sdel}, "Service deleted."); });
+$("aSv").addEventListener("click", e => {
+  const del = e.target.closest("[data-sdel]"), tg = e.target.closest("[data-stoggle]"), ed = e.target.closest("[data-sedit]");
+  if(del){ if(confirm("Delete this service? Artwork tagged with it stays in the portfolio.")) adminDo({action:"deleteService", ID:del.dataset.sdel}, "Service deleted."); return; }
+  const s = S.services.find(x => x.ID === ((tg || ed || {dataset:{}}).dataset.stoggle || (ed || {dataset:{}}).dataset.sedit)); if(!s) return;
+  if(tg){ adminDo({action:"updateService", ID:s.ID, Status:s.Status === "Closed" ? "Open" : "Closed"}, s.Nama + (s.Status === "Closed" ? " is now open." : " is now closed.")); return; }
+  S.editSv = s.ID; $("sName").value = s.Nama; $("sPrice").value = num(s.Harga) || ""; $("sImg").value = s.Gambar || ""; $("sDesc").value = s.Deskripsi || ""; $("sStatus").value = s.Status === "Closed" ? "Closed" : "Open";
+  $("svSubmit").textContent = "Save changes"; $("svCancel").classList.remove("hidden"); $("svForm").scrollIntoView({block:"center"});
+});
 $("pfForm").addEventListener("submit", e => {
   e.preventDefault();
   const sel = [...document.querySelectorAll("#pTags input:checked")].map(i => i.value);
@@ -594,41 +670,51 @@ $("yr").textContent = new Date().getFullYear();
 /* ---- invoice ---- */
 const fmtLong = d => { const x = new Date(d); return isNaN(x) ? esc(d || "") : x.toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric"}); };
 function invHtml(v){
-  const rows = a => a.map(i => `<div class="prow"><span>${esc(i.n)}</span><span>:</span><span>${rp(i.p)}</span></div>`).join("");
+  const rows = (a, add) => a.map((i, k) => `<div class="tr"><span class="pidx${add ? " add" : ""}">${k + 1}</span><span>${esc(i.n)}</span><span>${rp(i.p)}</span></div>`).join("");
   const sub = [...v.Items, ...v.AddOns].reduce((a, i) => a + num(i.p), 0), taxP = Number(v.Pajak) || 0, tax = Math.round(sub * taxP / 100), bg = safeUrl(v.Gambar);
-  return `<div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px"><a class="btn sm" href="#/tracking">&larr; Back</a><button class="btn sm crim" data-print type="button">Download / Print PDF</button></div>
-  <div class="paper">${bg ? `<div class="pbg" style="background-image:url('${esc(imgUrl(bg))}')"></div>` : ""}
-    <div class="ptop"><div><div class="pbrand">REVENANT STUDIO</div><div class="ptitle">INVOICE</div></div><div class="pno">${esc(v.No)}</div></div>
-    <div class="pdate">${fmtLong(v.Tanggal)}</div>
-    <div class="pto">ISSUED TO :<b>${esc(v.Client)}</b></div>
-    <div class="pbox"><div class="plabel">ITEM</div>${rows(v.Items)}</div>
-    ${v.AddOns.length ? `<div class="pbox maroon">${rows(v.AddOns)}</div>` : ""}
-    <div class="pbox"><div class="plabel">TOTAL</div>
-      <div class="prow"><span>Subtotal</span><span>:</span><span>${rp(sub)}</span></div>
-      <div class="prow"><span>Tax (${taxP}%)</span><span>:</span><span>${tax ? rp(tax) : "-"}</span></div>
-      <div class="prow total"><span>Total</span><span>:</span><span>${rp(sub + tax)}</span></div></div>
-    <div class="ppay"><h4>Payment Information</h4>${v.Bank ? `<p>${esc(v.Bank)}</p>` : ""}${v.AtasNama ? `<p>Account Name : ${esc(v.AtasNama)}</p>` : ""}${v.NoRek ? `<p>Account No : ${esc(v.NoRek)}</p>` : ""}</div>
-  </div>`;
+  return `<div class="paper"><div class="phead">${bg ? `<div class="pbg" style="background-image:url('${esc(imgUrl(bg))}')"></div>` : ""}
+    <div class="ptop"><div class="plogo" role="img" aria-label="Revenant Studio"></div><div class="pright"><div class="ptitle">INVOICE</div><div class="pno">No. ${esc(String(v.No).padStart(3, "0"))}</div><div class="pdate">${fmtLong(v.Tanggal)}</div></div></div></div>
+    <div class="pbody">
+      <div class="pmeta"><div><small>Issued to</small><b>${esc(v.Client)}</b></div><span class="pstamp ${v.Paid ? "paid" : "unpaid"}">${v.Paid ? "PAID" : "UNPAID"}</span></div>
+      <div class="ptable"><div class="th"><span>#</span><span>Description</span><span>Amount</span></div>${rows(v.Items, false)}${v.AddOns.length ? `<div class="psec">Add-ons</div>${rows(v.AddOns, true)}` : ""}</div>
+      <div class="ptotals"><div class="r"><span>Subtotal</span><span>${rp(sub)}</span></div><div class="r"><span>Tax (${taxP}%)</span><span>${tax ? rp(tax) : "-"}</span></div><div class="pgrand"><span>TOTAL</span><b>${rp(sub + tax)}</b></div></div>
+      ${v.Bank || v.AtasNama || v.NoRek ? `<div class="ppay"><div class="plab">Payment information</div>${v.Bank ? `<div>${esc(v.Bank)}</div>` : ""}${v.AtasNama ? `<div>Account Name : ${esc(v.AtasNama)}</div>` : ""}${v.NoRek ? `<div>Account No : ${esc(v.NoRek)}</div>` : ""}</div>` : ""}
+      <div class="pfoot">Thank you for commissioning Revenant Studio</div></div></div>`;
 }
-let invFor = "";
-async function loadInvoice(id){
-  if(invFor === id) return; invFor = id;
-  const box = $("invDoc"); box.innerHTML = '<div class="skel"></div>';
-  try{ const d = await post({action:"getInvoice", ID:id}); box.innerHTML = invHtml(d.invoice); }
-  catch(err){ invFor = ""; box.innerHTML = `<div class="note err">${esc(err.message)}</div><p style="margin-top:14px"><a class="btn sm" href="#/tracking">Back to tracking</a></p>`; }
+let invFor = "", imFor = "";
+async function openInvoice(id){
+  imFor = id; const box = $("imBody"); box.innerHTML = '<div class="skel" style="background:var(--panel);margin:0"></div>';
+  $("im").classList.add("on"); $("im").setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";
+  try{ const d = await post({action:"getInvoice", ID:id}); if(imFor === id) box.innerHTML = invHtml(d.invoice); }
+  catch(err){ box.innerHTML = `<div class="note err" style="margin:0">${esc(err.message)}</div>`; }
 }
+function closeInvoice(){
+  if(!$("im").classList.contains("on")) return;
+  imFor = ""; $("im").classList.remove("on"); $("im").setAttribute("aria-hidden", "true"); document.body.style.overflow = S.dw ? "hidden" : "";
+  if(location.hash.startsWith("#/invoice/")) location.hash = "#/tracking";
+}
+document.addEventListener("click", e => {
+  if(e.target.closest("[data-imclose]")){ closeInvoice(); return; }
+  const v = e.target.closest("[data-invview]"); if(v) openInvoice(v.dataset.invview);
+});
 document.addEventListener("click", e => { if(e.target.closest("[data-print]")) window.print(); });
 
 const todayStr = () => new Date().toISOString().slice(0, 10);
 const payDef = () => { try{ return JSON.parse(localStorage.getItem("rv_pay") || "{}"); }catch(e){ return {}; } };
-const irow = i => `<div class="irow"><input class="i-n" maxlength="120" placeholder="Item name" value="${esc(i.n)}"><input class="i-p" type="number" min="0" step="1000" placeholder="Price" value="${i.p === "" ? "" : num(i.p)}"><button class="btn sm crim" data-inv="rm" type="button" aria-label="Remove">&times;</button></div>`;
+const irow = (i, ord) => `<div class="irow"${ord ? ` data-ord="${esc(ord)}"` : ""}><input class="i-n" maxlength="120" placeholder="Item name" value="${esc(i.n)}"><input class="i-p" type="number" min="0" step="1000" placeholder="Price" value="${i.p === "" ? "" : num(i.p)}"><button class="btn sm crim" data-inv="rm" type="button" aria-label="Remove">&times;</button></div>`;
+const invList = v => { const l = String(v.Orders || "").split("|").map(s => s.trim()).filter(Boolean); if(!l.includes(String(v.OrderID))) l.unshift(String(v.OrderID)); return l; };
+const invOf = id => (S.admin.invoices || []).find(v => invList(v).includes(String(id)));
 function invUi(x){
-  const inv = (S.admin.invoices || []).find(v => String(v.OrderID) === String(x.ID)), v = inv || {}, pd = payDef();
+  const inv = invOf(x.ID), v = inv || {}, pd = payDef(), inc = inv ? invList(inv) : [String(x.ID)];
   const parse = s => { try{ return JSON.parse(s || "[]"); }catch(e){ return []; } };
   const items = inv ? parse(inv.Items) : [{n:x.Service, p:num(x.Harga)}], add = inv ? parse(inv.AddOns) : [];
+  const same = o => String(o.Client).toLowerCase() === String(x.Client).toLowerCase();
+  const others = S.admin.orders.filter(o => String(o.ID) !== String(x.ID) && (inc.includes(String(o.ID)) || !invOf(o.ID)))
+    .sort((a, b) => (same(b) - same(a))).slice(0, 15);
   return `<details class="inv" ${S.openInv === x.ID ? "open" : ""}><summary>${inv ? "Invoice No. " + esc(v.No) + " (edit)" : "Create invoice"}</summary>
-    <h5>Items</h5><div class="inv-items">${items.map(irow).join("")}</div><button class="btn sm" data-inv="add" data-list="items" type="button">+ Item</button>
-    <h5>Add-ons (optional)</h5><div class="inv-adds">${add.map(irow).join("")}</div><button class="btn sm" data-inv="add" data-list="adds" type="button">+ Add-on</button>
+    ${others.length ? `<h5>Combine with other orders (one invoice for several orders)</h5><div class="inv-ords">${others.map(o => `<label class="chk"><input type="checkbox" class="o-inc" value="${esc(o.ID)}" data-n="${esc(o.Service)}" data-p="${num(o.Harga)}"${inc.includes(String(o.ID)) ? " checked" : ""}>${esc(o.Client)} · ${esc(o.Service)} <small style="color:var(--mute)">${esc(String(o.ID).slice(0, 7))}</small></label>`).join("")}</div>` : ""}
+    <h5>Items</h5><div class="inv-items">${items.map(i => irow(i)).join("")}</div><button class="btn sm" data-inv="add" data-list="items" type="button">+ Item</button>
+    <h5>Add-ons (optional)</h5><div class="inv-adds">${add.map(i => irow(i)).join("")}</div><button class="btn sm" data-inv="add" data-list="adds" type="button">+ Add-on</button>
     <div class="invgrid">
       <label class="f">Date<input class="v-date" type="date" value="${esc(String(v.Tanggal || todayStr()).slice(0, 10))}"></label>
       <label class="f">Tax %<input class="v-tax" type="number" min="0" max="100" step="0.5" value="${esc(v.Pajak || 0)}"></label>
@@ -640,6 +726,12 @@ function invUi(x){
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn sm crim" data-inv="save" type="button">Save invoice</button>${inv ? '<button class="btn sm" data-inv="copy" type="button">Copy link</button><button class="btn sm" data-inv="view" type="button">Preview</button><button class="btn sm crim" data-inv="del" type="button">Delete invoice</button>' : ""}</div>
   </details>`;
 }
+document.addEventListener("change", e => {
+  const c = e.target.closest && e.target.closest(".o-inc"); if(!c) return;
+  const box = c.closest(".ord").querySelector(".inv-items");
+  if(c.checked) box.insertAdjacentHTML("beforeend", irow({n:c.dataset.n, p:num(c.dataset.p)}, c.value));
+  else box.querySelectorAll(".irow").forEach(r => { if(r.dataset.ord === c.value) r.remove(); });
+});
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-inv]"); if(!b) return;
   const card = b.closest(".ord"), ID = card.dataset.id, act = b.dataset.inv;
@@ -647,7 +739,7 @@ document.addEventListener("click", async e => {
   if(act === "rm"){ b.closest(".irow").remove(); return; }
   const link = location.origin + location.pathname + "#/invoice/" + ID;
   if(act === "copy"){ try{ await navigator.clipboard.writeText(link); toast("Invoice link copied."); }catch(err){ prompt("Copy this link:", link); } return; }
-  if(act === "view"){ location.hash = "#/invoice/" + ID; return; }
+  if(act === "view"){ openInvoice(ID); return; }
   if(act === "del"){ if(confirm("Delete this invoice?")){ invFor = ""; adminDo({action:"deleteInvoice", ID}, "Invoice deleted."); } return; }
   if(act === "save"){
     const rd = sel => [...card.querySelectorAll(sel + " .irow")].map(r => ({n:r.querySelector(".i-n").value.trim(), p:num(r.querySelector(".i-p").value)})).filter(i => i.n);
@@ -656,7 +748,7 @@ document.addEventListener("click", async e => {
     const pay = {bank:card.querySelector(".v-bank").value, an:card.querySelector(".v-an").value, no:card.querySelector(".v-no").value};
     try{ localStorage.setItem("rv_pay", JSON.stringify(pay)); }catch(err){}
     S.openInv = ID; invFor = "";
-    adminDo({action:"saveInvoice", ID, Items, AddOns, Pajak:card.querySelector(".v-tax").value, Tanggal:card.querySelector(".v-date").value,
+    adminDo({action:"saveInvoice", ID, Orders:[...card.querySelectorAll(".o-inc:checked")].map(c => c.value), Items, AddOns, Pajak:card.querySelector(".v-tax").value, Tanggal:card.querySelector(".v-date").value,
       Bank:pay.bank, AtasNama:pay.an, NoRek:pay.no, Gambar:card.querySelector(".v-bg").value.trim()}, "Invoice saved.");
   }
 });
@@ -671,7 +763,7 @@ applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark"
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }), {threshold:.06}) : null;
 function reveal(){
   let n = 0;
-  document.querySelectorAll(".card,.pf button,.sec-head,.stat").forEach(el => {
+  document.querySelectorAll(".card,.svcrow,.pf button,.sec-head,.stat").forEach(el => {
     if(el.dataset.rv) return; el.dataset.rv = 1;
     if(!io){ return; }
     el.classList.add("rv"); el.style.animationDelay = (n++ % 8) * 70 + "ms"; io.observe(el);
